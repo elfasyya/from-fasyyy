@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>This is for You 💙</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif}
+
+body{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(135deg,#e6f4ff,#2563eb);
+overflow:hidden;
+}
+
+.screen{
+position:absolute;
+width:100%;
+height:100%;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+color:white;
+transition:1s;
+}
+
+.hidden{opacity:0;pointer-events:none}
+
+h1{
+font-size:2.2rem;
+margin-bottom:20px;
+}
+
+button{
+padding:12px 30px;
+border:none;
+border-radius:50px;
+background:white;
+color:#2563eb;
+font-size:1rem;
+cursor:pointer;
+box-shadow:0 10px 30px rgba(0,0,0,0.2);
+transition:0.3s;
+}
+button:hover{transform:scale(1.08)}
+
+/* Envelope */
+.envelope-wrapper{
+position:relative;
+width:340px;
+height:230px;
+perspective:1200px;
+transition:opacity 1s ease;
+}
+
+.envelope{
+width:100%;
+height:100%;
+position:relative;
+}
+
+.flap{
+position:absolute;
+width:100%;
+height:100%;
+background:#bfdbfe;
+clip-path:polygon(0 0,100% 0,50% 55%);
+transform-origin:top;
+transition:1.2s cubic-bezier(.77,0,.18,1);
+z-index:3;
+border-radius:12px 12px 0 0;
+}
+
+.body-envelope{
+position:absolute;
+width:100%;
+height:100%;
+background:white;
+border-radius:12px;
+box-shadow:0 20px 40px rgba(0,0,0,0.25);
+}
+
+/* Fullscreen letter with soft zoom */
+.letter{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:white;
+padding:80px 25px;
+color:black;
+font-family:'Brush Script MT',cursive;
+font-size:1.5rem;
+line-height:1.8;
+overflow-y:auto;
+transform:translateY(100%) scale(0.95);
+opacity:0;
+transition:transform 1.4s cubic-bezier(.77,0,.18,1), opacity 1.2s ease;
+}
+
+.open .flap{
+transform:rotateX(-180deg);
+}
+
+.show-letter{
+transform:translateY(0) scale(1);
+opacity:1;
+}
+
+.typing{
+border-right:2px solid black;
+white-space:pre-wrap;
+animation:blink 0.8s infinite;
+}
+
+@keyframes blink{
+0%,100%{border-color:transparent}
+50%{border-color:black}
+}
+
+</style>
+</head>
+<body>
+
+<audio id="bg-music" src="music.mp3" loop></audio>
+
+<!-- INTRO -->
+<div class="screen" id="screen1">
+<h1>This is for you...</h1>
+<button onclick="openEnvelope()">Open 💌</button>
+</div>
+
+<!-- ENVELOPE -->
+<div class="screen hidden" id="screen2">
+<div class="envelope-wrapper" id="envelopeWrapper">
+<div class="envelope" id="envelope">
+<div class="flap"></div>
+<div class="body-envelope"></div>
+</div>
+</div>
+</div>
+
+<!-- FULL LETTER -->
+<div class="letter" id="fullLetter">
+<div id="typingText" class="typing"></div>
+</div>
+
+<script>
+const message = `My wish for you is to always have a heart full of peace and a mind free from worries.
+
+I hope every day gives you something to smile about, even the small things.
+
+I wish you strength when life gets tough, comfort when you feel tired, and love that never fades.
+
+I just want you to be genuinely happy.
+
+Whatever you ask, may you receive.
+Whatever you are looking for, may you find it.
+Whatever you want, may it be fulfilled.
+
+On your birthday, I hope you will walk on this journey knowing I'm here.
+
+I hope even if things sometimes don't go your way, you won't stop trying. You won't give up on yourself.
+
+And in your last days, I hope you will remind yourself of this:
+"You deserve better. You deserve to be loved and celebrated in every way."
+
+I really hope and pray for you.
+
+May you continue to be given health and abundance, surrounded by good and kind people.
+
+My love 🤍`;
+
+let i = 0;
+
+function openEnvelope(){
+document.getElementById("bg-music").play();
+document.getElementById("screen1").classList.add("hidden");
+document.getElementById("screen2").classList.remove("hidden");
+
+setTimeout(()=>{
+document.getElementById("envelope").classList.add("open");
+},600);
+
+setTimeout(()=>{
+document.getElementById("envelopeWrapper").style.opacity="0";
+const letter=document.getElementById("fullLetter");
+letter.classList.add("show-letter");
+typeEffect();
+},1400);
+}
+
+function typeEffect(){
+if(i < message.length){
+document.getElementById("typingText").innerHTML += message.charAt(i);
+i++;
+setTimeout(typeEffect,40);
+}
+}
+
+</script>
+
+</body>
+</html>
